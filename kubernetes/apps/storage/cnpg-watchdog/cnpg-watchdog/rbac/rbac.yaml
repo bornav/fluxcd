@@ -27,6 +27,11 @@ rules:
   - apiGroups: ["postgresql.cnpg.io"]
     resources: ["clusters"]
     verbs: ["get", "list", "watch"]
+  # v0.3 health alerting reads the CNPG primary Lease (named after the
+  # Cluster, in the Cluster's namespace) to detect lease deadlocks. Read-only.
+  - apiGroups: ["coordination.k8s.io"]
+    resources: ["leases"]
+    verbs: ["get"]
 ---
 # Bind the read-only ClusterRole to the watchdog SA (lives in storage).
 apiVersion: rbac.authorization.k8s.io/v1

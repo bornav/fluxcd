@@ -39,7 +39,7 @@ spec:
       automountServiceAccountToken: true
       containers:
         - name: cnpg-watchdog
-          image: harbor.icylair.com/library/cnpg-watchdog:v0.2.0
+          image: harbor.icylair.com/library/cnpg-watchdog:v0.3.0
           imagePullPolicy: IfNotPresent
           securityContext:
             allowPrivilegeEscalation: false

@@ -20,6 +20,11 @@ data:
   # the watchdog then stops acting and only notifies.
   MAX_ACTIONS: "3"
   ACTION_WINDOW: "24h"
+  # v0.3 cluster-health ALERTS (notify-only, fire regardless of DRY_RUN):
+  # sustained Ready=False / stuck failover phase / lease-holder mismatch /
+  # instance postgres running-but-not-ready for ALERT_WINDOW -> ntfy p4.
+  ALERT_WINDOW: "10m"
+  ALERT_COOLDOWN: "6h"
   STATE_CONFIGMAP: "cnpg-watchdog-state"
   NTFY_URL: "https://ntfy.icylair.com"
   NTFY_TOPIC: "cnpg-watchdog"
