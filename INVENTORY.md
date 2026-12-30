@@ -65,7 +65,7 @@ prod cluster (bornav/fluxcd @ main)
 │   ├── grafana/                  dashboards      (grafana-operators: alloy-operator; grafana-apps: tempo LB;
 │   │                                              grafana-instances (✗ susp))
 │   ├── otel/                     telemetry       (operator + collector + ingest middleware, Traefik api-key auth)
-│   ├── portainer/                management      (portainer-agent-remote LB)
+ │   ├── portainer/        (✗ susp) management    (portainer-agent-remote LB; ks portainer-app suspended — agent deployment still live)
 │   ├── kube-prometheus-stack/ (✗ susp) monitoring (wired but suspended, incl. prom-rules)
 │   ├── jaeger/           (✗ susp) tracing        (wired but suspended; helmrelease still live)
 │   ├── signoz/           (✗ susp) observability   (wired but suspended)
@@ -92,7 +92,7 @@ prod cluster (bornav/fluxcd @ main)
     ├── dashboard/dashboard/      dashboard       (gethomepage homepage, ks dashboard-app)
     ├── element/                  chat            (Element web client)
     ├── excalidraw/               whiteboard
-    ├── it-tools/                 toolbox         (dev utilities web UI)
+     ├── it-tools/       (✗ susp)  toolbox         (dev utilities web UI; ks suspended — deployment still live as leftover)
     ├── teamspeak/                voice           (app + backups + storage ks)
     ├── matrix/         → apps-matrix  chat       (synapse + MAS + whatsapp-bridge + CNPG pg;
     │                                              ks matrix-apps + matrix-databases, see CUTOVER.md)
@@ -117,5 +117,5 @@ Quirks to remember:
 - **dir name ≠ namespace name**: `matrix/` → `apps-matrix`, `ntify/` → `apps-ntify`, tunnel shims → `apps-*`; trust `targetNamespace:` in `ks.yaml` / `namespace:` in the app `kustomization.yaml`.
 - `authentik-base` targets namespace **network**, not xauth.
 - Namespaces live in-cluster with **no manifests in this repo**: `cilium-secrets` (created by the cilium chart), `apps-ai-stack`, `apps-immich`, `apps-media-stack` (only their tunnel shims are here; the workloads run from elsewhere).
-- Some suspended/orphaned apps still have **leftover live objects** in-cluster (navidrome deployment, kubernetes-dashboard's oauth2-proxy, jaeger helmrelease, capacitor OCIRepo).
+ - Some suspended/orphaned apps still have **leftover live objects** in-cluster (navidrome deployment, it-tools deployment, portainer-agent-remote deployment, kubernetes-dashboard's oauth2-proxy, jaeger helmrelease, capacitor OCIRepo).
 - Suspend state lives only in `ks.yaml` — never in the app manifests.

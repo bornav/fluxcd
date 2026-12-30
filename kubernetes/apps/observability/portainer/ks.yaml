@@ -14,7 +14,7 @@ spec:
     # - name: harbor-backups
     - name: volsync
   prune: true
-  suspend: false
+  suspend: true
   sourceRef:
     kind: GitRepository
     name: fluxcd-kubernetes

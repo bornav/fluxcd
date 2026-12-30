@@ -11,6 +11,7 @@ spec:
     - name: traefik-addons
   path: ./kubernetes/apps/apps/it-tools/it-tools/app
   prune: true
+  suspend: true
   sourceRef:
     kind: GitRepository
     name: fluxcd-kubernetes
