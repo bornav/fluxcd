@@ -3,6 +3,11 @@ global:
   sendAnonymousUsage: false
 additionalArguments:
   - "--serversTransport.insecureSkipVerify=true"
+# Pinned: chart 43.x defaults to Proxy 3.8 which needs Gateway API v1.7.0
+# CRDs; cluster currently has v1.4.0/v1.5.1 bundles. Bump this tag together with
+# a gateway-api CRD upgrade to v1.7.0+.
+image:
+  tag: v3.7.16
 # nodeSelector: # temp till secont node ingress is fixed, find out why
 # kubernetes.io/hostname: rke2-local-node-01
 api:
@@ -72,7 +77,8 @@ gateway:
           name: "icylair-com-all-prod"
 service:
   single: true
-  type: LoadBalancer
+  spec:
+    type: LoadBalancer
   annotations:
     lbipam.cilium.io/ips: "10.99.10.11,10.99.10.12,10.99.10.13,10.49.22.2,10.129.16.100"
   labels:
