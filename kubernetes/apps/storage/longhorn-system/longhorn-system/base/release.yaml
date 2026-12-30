@@ -7,6 +7,9 @@ metadata:
 spec:
   releaseName: longhorn
   interval: 15m
+  # 1.13.x pre-upgrade hook jobs need more than the default 5m
+  # on this (throttled) control plane.
+  timeout: 15m
   chart:
     spec:
       chart: longhorn
