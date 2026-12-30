@@ -8,6 +8,14 @@ spec:
   instances: 3
   imageName: ghcr.io/cloudnative-pg/postgresql:17.6-system-trixie
   primaryUpdateStrategy: unsupervised
+  # cnpg 1.31 operator upgrade rolled all instances; the replica restoring
+  # WAL from the barman S3 archive took longer than the default liveness
+  # window (3x10s) and was killed/restarted mid-recovery in a loop.
+  # Wider tolerance lets archive replay finish before the probe reacts.
+  probes:
+    liveness:
+      initialDelaySeconds: 60
+      failureThreshold: 30
   enableSuperuserAccess: true
   superuserSecret:
     name: keycloak-pg-superuser
