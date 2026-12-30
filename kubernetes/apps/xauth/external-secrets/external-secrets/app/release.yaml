@@ -6,6 +6,8 @@ metadata:
   name: external-secrets
 spec:
   interval: 30m
+  # 3.x rollout needs >5m here: kubelets on this cluster pull images in 5-10 min.
+  timeout: 15m
   chart:
     spec:
       chart: external-secrets
