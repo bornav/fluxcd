@@ -63,6 +63,11 @@ spec:
             # but /data is still used for scratch/log fallbacks.
             - name: data
               mountPath: /data
+            # Mautrix downloads Matrix media to temporary files before
+            # forwarding them to WhatsApp. Keep that scratch space writable
+            # while the container root filesystem remains read-only.
+            - name: tmp
+              mountPath: /tmp
           livenessProbe:
             tcpSocket:
               port: appservice
@@ -74,6 +79,8 @@ spec:
             secretName: whatsapp-bridge-config
             defaultMode: 0440
         - name: data
+          emptyDir: {}
+        - name: tmp
           emptyDir: {}
 ---
 apiVersion: v1
