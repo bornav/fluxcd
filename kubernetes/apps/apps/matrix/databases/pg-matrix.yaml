@@ -71,19 +71,14 @@ spec:
                   - hetzner-01
                   - oracle-km1-1
   bootstrap:
-    # Storage swap 2026-11-15: cluster deleted (longhorn PVCs) and rebuilt on
-    # oebs-local-hostpath via PITR from the barman-cloud archive. Pinned to
-    # the final backup taken right before deletion (Backup CR matrix-pg-swap,
-    # completed 2026-11-15T21:52Z; pg_dump safety nets in
-    # local-cluster/.tmp-cutover/pg-dumps).
-    # WAL replay runs to the last ARCHIVED segment (~deletion time; archiver was
-    # verified current, 0 pending segments). The MAS db + bornav account +
-    # Keycloak link live inside this cluster, so they come back with the restore.
+    # Recovery uses the newest complete base backup verified in rustfs on
+    # 2027-01-01. The older 2026-11-15 backup is outside the current recovery
+    # window; this backup has its backup.info and WAL archive available.
     # To re-init from scratch instead, swap back to initdb.
     recovery:
       source: &restore-src matrix-pg
       recoveryTarget:
-        backupID: "20261115T215128"
+        backupID: "20261230T040017"
     # initdb:
     #   database: synapse
     #   owner: synapse
